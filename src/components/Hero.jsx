@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Download, Bot, Layers, Briefcase, Users, Sparkles } from 'lucide-react'
-import { useLanguage } from '../i18n/LanguageContext'
+import { usePortfolio } from '../i18n/LanguageContext'
 import SocialLinks from './SocialLinks'
 
 const floatingCardMeta = [
@@ -11,12 +11,11 @@ const floatingCardMeta = [
 const statIcons = [Briefcase, Sparkles, Users]
 
 export default function Hero() {
-  const { t } = useLanguage()
-  const { profile, ui, hero } = t
+  const { profile, ui, hero } = usePortfolio()
 
   const floatingCards = floatingCardMeta.map((meta, index) => ({
     ...meta,
-    ...hero.floatingCards[index],
+    ...(hero?.floatingCards?.[index] ?? { label: '', title: '' }),
   }))
 
   return (

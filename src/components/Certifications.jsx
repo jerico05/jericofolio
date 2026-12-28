@@ -1,11 +1,10 @@
 import { motion } from 'framer-motion'
 import { Award, ArrowUpRight, GraduationCap } from 'lucide-react'
 import { SiCoursera } from 'react-icons/si'
-import { useLanguage } from '../i18n/LanguageContext'
+import { usePortfolio } from '../i18n/LanguageContext'
 
 export default function Certifications() {
-  const { t } = useLanguage()
-  const { certifications, ui } = t
+  const { certifications, ui } = usePortfolio()
 
   const typeLabels = {
     specialization: ui.certTypeSpecialization,
@@ -63,7 +62,7 @@ export default function Certifications() {
                 <p className="text-xs text-gray-400 mb-4">{cert.date}</p>
 
                 <div className="flex flex-wrap gap-2 mb-6">
-                  {cert.skills.map((skill) => (
+                  {(cert.skills ?? []).map((skill) => (
                     <span
                       key={skill}
                       className="px-2.5 py-1 bg-gray-50 text-gray-600 text-xs font-medium rounded-full border border-gray-100"

@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { useLanguage } from '../i18n/LanguageContext'
+import { usePortfolio } from '../i18n/LanguageContext'
 import LanguageToggle from './LanguageToggle'
 
 export default function Header() {
-  const { t } = useLanguage()
-  const { profile, navLinks, ui } = t
+  const { profile, navLinks, ui } = usePortfolio()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')

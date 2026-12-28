@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
-import { useLanguage } from '../i18n/LanguageContext'
+import { usePortfolio } from '../i18n/LanguageContext'
 
 export default function Projects() {
-  const { t } = useLanguage()
-  const { projects, ui } = t
+  const { projects, ui } = usePortfolio()
   const [showAll, setShowAll] = useState(false)
   const displayed = showAll ? projects : projects.filter((p) => p.featured)
 
@@ -73,7 +72,7 @@ export default function Projects() {
                   </div>
                   <p className="text-sm text-gray-600 mt-3 line-clamp-2">{project.description}</p>
                   <div className="flex flex-wrap gap-2 mt-4">
-                    {project.stack.slice(0, 3).map((tech) => (
+                    {(Array.isArray(project.stack) ? project.stack : []).slice(0, 3).map((tech) => (
                       <span key={tech} className="px-2.5 py-1 bg-primary-50 text-primary-600 text-xs font-medium rounded-full">
                         {tech}
                       </span>

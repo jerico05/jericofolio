@@ -1,14 +1,14 @@
 import { Languages } from 'lucide-react'
-import { useLanguage } from '../i18n/LanguageContext'
+import { usePortfolio } from '../i18n/LanguageContext'
 
 export default function LanguageToggle({ className = '' }) {
-  const { locale, setLocale, t } = useLanguage()
+  const { locale, setLocale, ui } = usePortfolio()
 
   return (
     <div
       className={`inline-flex items-center gap-1 p-1 rounded-full bg-gray-100/90 border border-gray-200/80 ${className}`}
       role="group"
-      aria-label={t.ui.switchLanguage}
+      aria-label={ui.switchLanguage}
     >
       <Languages size={14} className="text-gray-500 ml-2 hidden sm:block" aria-hidden />
       {['fr', 'en'].map((code) => (

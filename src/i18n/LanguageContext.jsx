@@ -1,87 +1,58 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import {
-  certificationAssets,
-  navHrefs,
-  profileBase,
-  projectAssets,
-  skillLevels,
-  tools,
-} from '../data/static'
-import fr from './locales/fr'
-import en from './locales/en'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { buildContent } from './buildContent.js'
+import { normalizeContent } from './defaults.js'
 
 const STORAGE_KEY = 'portfolio-locale'
-const locales = { fr, en }
 
 const LanguageContext = createContext(null)
 
-function buildContent(locale) {
-  const copy = locales[locale]
-
-  const navLinks = navHrefs.map(({ id, href }) => ({
-    href,
-    label: copy.nav[id],
-  }))
-
-  const profile = {
-    ...profileBase,
-    ...copy.profile,
-  }
-
-  const projects = projectAssets.map((asset) => ({
-    ...asset,
-    ...copy.projects[asset.id],
-  }))
-
-  const certifications = certificationAssets.map((asset) => ({
-    ...asset,
-    ...copy.certifications[asset.id],
-  }))
-
-  const skills = skillLevels.map(({ id, level }) => ({
-    name: copy.skills[id],
-    level,
-  }))
-
-  return {
-    locale,
-    meta: copy.meta,
-    ui: copy.ui,
-    profile,
-    navLinks,
-    projects,
-    certifications,
-    services: copy.services,
-    processSteps: copy.processSteps,
-    experience: copy.experience,
-    education: copy.education,
-    tools,
-    hero: copy.hero,
-  }
-}
-
 export function LanguageProvider({ children }) {
   const [locale, setLocaleState] = useState(() => {
-    const saved = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null
-    return saved === 'en' ? 'en' : 'fr'
+    try {
+      const saved = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null
+      return saved === 'en' ? 'en' : 'fr'
+    } catch {
+      return 'fr'
+    }
   })
 
-  const setLocale = (next) => {
+  const setLocale = useCallback((next) => {
     const value = next === 'en' ? 'en' : 'fr'
     setLocaleState(value)
-    localStorage.setItem(STORAGE_KEY, value)
-  }
+    try {
+      localStorage.setItem(STORAGE_KEY, value)
+    } catch {
+      /* ignore */
+    }
+  }, [])
 
-  const toggleLocale = () => setLocale(locale === 'fr' ? 'en' : 'fr')
+  const toggleLocale = useCallback(() => {
+    setLocaleState((current) => {
+      const value = current === 'fr' ? 'en' : 'fr'
+      try {
+        localStorage.setItem(STORAGE_KEY, value)
+      } catch {
+        /* ignore */
+      }
+      return value
+    })
+  }, [])
 
-  const content = useMemo(() => buildContent(locale), [locale])
+  const content = useMemo(() => {
+    try {
+      return normalizeContent(buildContent(locale))
+    } catch (error) {
+      console.error('[i18n] buildContent failed:', error)
+      return normalizeContent(null)
+    }
+  }, [locale])
 
   useEffect(() => {
     document.documentElement.lang = locale
     document.title = content.meta.title
     const metaDesc = document.querySelector('meta[name="description"]')
     if (metaDesc) metaDesc.setAttribute('content', content.meta.description)
-  }, [locale, content.meta])
+  }, [locale, content.meta.title, content.meta.description])
 
   const value = useMemo(
     () => ({
@@ -90,14 +61,32 @@ export function LanguageProvider({ children }) {
       toggleLocale,
       t: content,
     }),
-    [locale, content],
+    [locale, content, setLocale, toggleLocale],
   )
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
 }
 
+export function usePortfolio() {
+  const ctx = useContext(LanguageContext)
+  if (!ctx) {
+    throw new Error('usePortfolio must be used within LanguageProvider')
+  }
+  return {
+    locale: ctx.locale,
+    setLocale: ctx.setLocale,
+    toggleLocale: ctx.toggleLocale,
+    ...normalizeContent(ctx.t),
+  }
+}
+
 export function useLanguage() {
   const ctx = useContext(LanguageContext)
-  if (!ctx) throw new Error('useLanguage must be used within LanguageProvider')
-  return ctx
+  if (!ctx) {
+    throw new Error('useLanguage must be used within LanguageProvider')
+  }
+  return {
+    ...ctx,
+    t: normalizeContent(ctx.t),
+  }
 }

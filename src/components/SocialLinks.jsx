@@ -1,5 +1,5 @@
 import { Github, Linkedin } from 'lucide-react'
-import { useLanguage } from '../i18n/LanguageContext'
+import { usePortfolio } from '../i18n/LanguageContext'
 
 const iconMap = {
   github: Github,
@@ -7,8 +7,7 @@ const iconMap = {
 }
 
 export default function SocialLinks({ className = '', iconSize = 18, variant = 'dark' }) {
-  const { t } = useLanguage()
-  const { profile } = t
+  const { profile } = usePortfolio()
 
   const base =
     variant === 'dark'

@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { useLanguage } from '../i18n/LanguageContext'
+import { usePortfolio } from '../i18n/LanguageContext'
 import ToolIcon from './ToolIcon'
 
 function SkillBar({ skill, index }) {
@@ -26,8 +26,7 @@ function SkillBar({ skill, index }) {
 }
 
 export default function Skills() {
-  const { t } = useLanguage()
-  const { skills, tools, experience, education, ui } = t
+  const { skills, tools, experience, education, ui } = usePortfolio()
 
   return (
     <section id="about" className="py-24">

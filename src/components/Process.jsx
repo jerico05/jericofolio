@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion'
-import { useLanguage } from '../i18n/LanguageContext'
+import { usePortfolio } from '../i18n/LanguageContext'
 
 export default function Process() {
-  const { t } = useLanguage()
-  const { processSteps, ui } = t
+  const { processSteps, ui } = usePortfolio()
 
   return (
     <section id="process" className="py-24 bg-gray-50/50">

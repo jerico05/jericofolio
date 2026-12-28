@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Mail, Phone, MapPin, Send } from 'lucide-react'
-import { useLanguage } from '../i18n/LanguageContext'
+import { usePortfolio } from '../i18n/LanguageContext'
 import SocialLinks from './SocialLinks'
 
 export default function Contact() {
-  const { t } = useLanguage()
-  const { profile, ui } = t
+  const { profile, ui } = usePortfolio()
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
 

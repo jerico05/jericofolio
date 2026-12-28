@@ -1,10 +1,9 @@
 import { Heart } from 'lucide-react'
-import { useLanguage } from '../i18n/LanguageContext'
+import { usePortfolio } from '../i18n/LanguageContext'
 import SocialLinks from './SocialLinks'
 
 export default function Footer() {
-  const { t } = useLanguage()
-  const { profile, navLinks, ui } = t
+  const { profile, navLinks, ui } = usePortfolio()
   const currentYear = new Date().getFullYear()
 
   return (
