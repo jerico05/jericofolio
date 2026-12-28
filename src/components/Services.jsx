@@ -1,16 +1,19 @@
 import { motion } from 'framer-motion'
 import { Server, Brain, Database, Smartphone } from 'lucide-react'
-import { services } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const iconMap = { server: Server, brain: Brain, database: Database, smartphone: Smartphone }
 
 export default function Services() {
+  const { t } = useLanguage()
+  const { services, ui } = t
+
   return (
     <section id="services" className="py-24">
       <div className="section-container">
         <div className="text-center mb-16">
-          <p className="section-title">Services</p>
-          <h2 className="section-heading">Ce que je fais</h2>
+          <p className="section-title">{ui.servicesTitle}</p>
+          <h2 className="section-heading">{ui.servicesHeading}</h2>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">

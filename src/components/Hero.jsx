@@ -1,27 +1,24 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Download, Bot, Layers, Briefcase, Users, Sparkles } from 'lucide-react'
-import { profile } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
+import SocialLinks from './SocialLinks'
 
-const floatingCards = [
-  {
-    icon: Bot,
-    label: 'AGENT IA',
-    title: 'RAG System',
-    position: 'top-8 -left-4 lg:-left-12',
-    delay: 0.5,
-  },
-  {
-    icon: Layers,
-    label: 'API REST',
-    title: 'Backend Flask',
-    position: 'bottom-16 -right-4 lg:-right-8',
-    delay: 0.8,
-  },
+const floatingCardMeta = [
+  { icon: Bot, position: 'top-8 -left-4 lg:-left-12', delay: 0.5 },
+  { icon: Layers, position: 'bottom-16 -right-4 lg:-right-8', delay: 0.8 },
 ]
 
 const statIcons = [Briefcase, Sparkles, Users]
 
 export default function Hero() {
+  const { t } = useLanguage()
+  const { profile, ui, hero } = t
+
+  const floatingCards = floatingCardMeta.map((meta, index) => ({
+    ...meta,
+    ...hero.floatingCards[index],
+  }))
+
   return (
     <section id="home" className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -47,7 +44,7 @@ export default function Hero() {
               transition={{ delay: 0.2 }}
               className="inline-block px-4 py-1.5 bg-primary-50 text-primary-600 text-xs font-semibold tracking-widest rounded-full mb-6"
             >
-              BONJOUR, JE SUIS
+              {ui.hello}
             </motion.span>
 
             <motion.h1
@@ -66,8 +63,8 @@ export default function Hero() {
               transition={{ delay: 0.4 }}
               className="text-lg sm:text-xl text-gray-600 mb-2"
             >
-              {profile.title.split('&')[0]}&{' '}
-              <span className="text-primary-600 font-semibold">{profile.titleHighlight}</span>
+              {profile.titleLead}{' '}
+              <span className="text-primary-600 font-semibold">{profile.titleAccent}</span>
             </motion.p>
 
             <motion.p
@@ -83,16 +80,26 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="flex flex-wrap gap-4 mb-12"
+              className="flex flex-wrap gap-4 mb-8"
             >
               <a href="#projects" className="btn-primary">
-                Voir mes projets
+                {ui.viewProjects}
                 <ArrowUpRight size={18} />
               </a>
               <a href={profile.cvUrl} download className="btn-outline">
                 <Download size={18} />
-                Télécharger CV
+                {ui.downloadCv}
               </a>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55 }}
+              className="mb-10"
+            >
+              <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase mb-3">{ui.networks}</p>
+              <SocialLinks variant="light" />
             </motion.div>
 
             <motion.div

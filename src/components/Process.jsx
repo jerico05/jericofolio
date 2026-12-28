@@ -1,13 +1,16 @@
 import { motion } from 'framer-motion'
-import { processSteps } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export default function Process() {
+  const { t } = useLanguage()
+  const { processSteps, ui } = t
+
   return (
     <section id="process" className="py-24 bg-gray-50/50">
       <div className="section-container">
         <div className="text-center mb-16">
-          <p className="section-title">Mon processus</p>
-          <h2 className="section-heading">Un processus simple et efficace</h2>
+          <p className="section-title">{ui.processTitle}</p>
+          <h2 className="section-heading">{ui.processHeading}</h2>
         </div>
 
         <div className="relative">

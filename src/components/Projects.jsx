@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
-import { projects } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export default function Projects() {
+  const { t } = useLanguage()
+  const { projects, ui } = t
   const [showAll, setShowAll] = useState(false)
   const displayed = showAll ? projects : projects.filter((p) => p.featured)
 
@@ -12,14 +14,14 @@ export default function Projects() {
       <div className="section-container">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
           <div>
-            <p className="section-title">Projets sélectionnés</p>
-            <h2 className="section-heading">Mes réalisations</h2>
+            <p className="section-title">{ui.selectedProjects}</p>
+            <h2 className="section-heading">{ui.myWork}</h2>
           </div>
           <button
             onClick={() => setShowAll(!showAll)}
             className="inline-flex items-center gap-2 text-primary-600 font-semibold text-sm hover:gap-3 transition-all"
           >
-            {showAll ? 'Voir les projets phares' : 'Voir tous les projets'}
+            {showAll ? ui.showFeatured : ui.showAllProjects}
             <ArrowUpRight size={16} />
           </button>
         </div>
@@ -51,6 +53,9 @@ export default function Projects() {
                       <span className="text-white/90 text-5xl font-bold">{project.title.charAt(0)}</span>
                     </div>
                   )}
+                  <div className="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur text-xs font-semibold text-primary-600 rounded-full">
+                    {project.year}
+                  </div>
                   <div className="absolute inset-0 bg-primary-900/0 group-hover:bg-primary-900/20 transition-colors duration-300" />
                 </div>
 

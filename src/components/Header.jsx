@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { navLinks, profile } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
+import LanguageToggle from './LanguageToggle'
 
 export default function Header() {
+  const { t } = useLanguage()
+  const { profile, navLinks, ui } = t
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
@@ -24,7 +27,7 @@ export default function Header() {
 
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [navLinks])
 
   return (
     <header
@@ -39,7 +42,7 @@ export default function Header() {
           </div>
           <div className="hidden sm:block">
             <p className="font-bold text-gray-900 text-sm leading-tight">{profile.fullName.toUpperCase()}</p>
-            <p className="text-xs text-gray-500">Backend & AI Engineer</p>
+            <p className="text-xs text-gray-500">{profile.roleSubtitle}</p>
           </div>
         </a>
 
@@ -65,15 +68,16 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <LanguageToggle className="hidden md:inline-flex" />
           <a href="#contact" className="hidden md:inline-flex btn-primary text-sm py-2.5 px-5">
-            Contactez-moi
+            {ui.contactMe}
             <ArrowUpRight size={16} />
           </a>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-            aria-label="Menu"
+            aria-label={ui.menu}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -89,6 +93,7 @@ export default function Header() {
             className="lg:hidden bg-white border-t border-gray-100 overflow-hidden"
           >
             <nav className="section-container py-4 flex flex-col gap-2">
+              <LanguageToggle className="self-start mb-2" />
               {navLinks.map((link) => (
                 <a
                   key={link.href}
@@ -100,7 +105,7 @@ export default function Header() {
                 </a>
               ))}
               <a href="#contact" onClick={() => setMobileOpen(false)} className="btn-primary justify-center mt-2">
-                Contactez-moi
+                {ui.contactMe}
                 <ArrowUpRight size={16} />
               </a>
             </nav>

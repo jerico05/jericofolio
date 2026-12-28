@@ -1,7 +1,10 @@
-import { Heart, Linkedin, Github, Twitter } from 'lucide-react'
-import { profile, navLinks } from '../data/portfolio'
+import { Heart } from 'lucide-react'
+import { useLanguage } from '../i18n/LanguageContext'
+import SocialLinks from './SocialLinks'
 
 export default function Footer() {
+  const { t } = useLanguage()
+  const { profile, navLinks, ui } = t
   const currentYear = new Date().getFullYear()
 
   return (
@@ -15,13 +18,11 @@ export default function Footer() {
               </div>
               <span className="font-bold text-white">{profile.fullName}</span>
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Développeur Backend & AI Engineer passionné par la création de solutions intelligentes et évolutives.
-            </p>
+            <p className="text-sm text-gray-400 leading-relaxed">{profile.footerTagline}</p>
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4">Liens rapides</h4>
+            <h4 className="font-semibold text-white mb-4">{ui.footerQuickLinks}</h4>
             <ul className="space-y-2">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -34,31 +35,20 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4">Suivez-moi</h4>
-            <div className="flex gap-3">
-              {[Linkedin, Github, Twitter].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-primary-600 transition-colors"
-                  aria-label="Social link"
-                >
-                  <Icon size={18} />
-                </a>
-              ))}
-            </div>
+            <h4 className="font-semibold text-white mb-4">{ui.footerFollow}</h4>
+            <SocialLinks variant="dark" />
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4">Newsletter</h4>
-            <p className="text-sm text-gray-400 mb-3">Restez informé de mes derniers projets.</p>
+            <h4 className="font-semibold text-white mb-4">{ui.footerNewsletter}</h4>
+            <p className="text-sm text-gray-400 mb-3">{ui.footerNewsletterHint}</p>
             <div className="flex gap-2">
               <input
                 type="email"
-                placeholder="Votre email"
+                placeholder={ui.footerEmailPlaceholder}
                 className="flex-1 px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-sm outline-none focus:border-primary-500 transition-colors"
               />
-              <button className="px-4 py-2.5 bg-primary-600 rounded-xl hover:bg-primary-700 transition-colors">
+              <button type="button" className="px-4 py-2.5 bg-primary-600 rounded-xl hover:bg-primary-700 transition-colors">
                 →
               </button>
             </div>
@@ -67,10 +57,10 @@ export default function Footer() {
 
         <div className="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-gray-500">
-            © {currentYear} {profile.fullName}. Tous droits réservés.
+            © {currentYear} {profile.fullName}. {ui.rights}
           </p>
           <p className="text-sm text-gray-500 flex items-center gap-1">
-            Conçu avec <Heart size={14} className="text-primary-500 fill-primary-500" /> par Kossi Senyo
+            {ui.designedBy} <Heart size={14} className="text-primary-500 fill-primary-500" /> {ui.designedByAuthor}
           </p>
         </div>
       </div>
